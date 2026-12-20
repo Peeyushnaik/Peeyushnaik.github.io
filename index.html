@@ -295,12 +295,12 @@
 </header>
 
 <div class="wrap">
-  <!-- Numbers below are a fallback. When data/stats.json exists (updated daily by
-       .github/workflows/update-stats.yml), the page uses those numbers instead. -->
+  <!-- Numbers below are a fallback. The page shows the numbers in data/stats.json,
+       which is updated by hand (the daily auto-update is switched off). -->
   <div class="stats reveal">
-    <div class="stat"><div class="num" data-stat="followers" data-count="4161">0</div><div class="lbl">Instagram followers</div></div>
-    <div class="stat"><div class="num" data-stat="posts" data-count="220">0</div><div class="lbl">Posts &amp; reels</div></div>
-    <div class="stat"><div class="num" data-stat="avg_views" data-count="20" data-suffix="K+">0</div><div class="lbl">Average views per reel</div></div>
+    <div class="stat"><div class="num" data-stat="followers" data-count="5352">0</div><div class="lbl">Instagram followers</div></div>
+    <div class="stat"><div class="num" data-stat="posts" data-count="242">0</div><div class="lbl">Posts &amp; reels</div></div>
+    <div class="stat"><div class="num" data-stat="avg_views" data-count="33" data-suffix="K+">0</div><div class="lbl">Average views per reel</div></div>
   </div>
   <div class="stats-updated mono" id="statsUpdated" hidden></div>
 
@@ -552,7 +552,7 @@
     if (document.querySelector('.stats').classList.contains('in')) document.querySelectorAll('[data-stat]').forEach(countUp);
     if (s.updated_at) {
       const note = document.getElementById('statsUpdated');
-      note.textContent = 'Live from Instagram · updated ' + new Date(s.updated_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+      note.textContent = 'From Instagram · updated ' + new Date(s.updated_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
       note.hidden = false;
     }
   }
